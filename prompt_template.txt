@@ -1,0 +1,170 @@
+# _------------------------------------------------------------------
+
+# 1️⃣ Simple PromptTemplate
+
+# Is code ko formatted_prompt ki jagah paste karo:
+
+
+from langchain_core.prompts import PromptTemplate
+
+
+template = """
+You are a helpful Python teacher.
+
+Explain the following topic in simple words:
+
+Topic: {topic}
+"""
+
+
+prompt = PromptTemplate.from_template(template)
+
+
+formatted_prompt = prompt.invoke({
+    "topic": "What is FastAPI?"
+})
+
+
+print("\nFormatted Prompt:")
+print(formatted_prompt)
+
+
+2️⃣ ChatPromptTemplate
+
+
+from langchain_core.prompts import ChatPromptTemplate
+
+
+prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are a helpful Python teacher. "
+        "Explain programming concepts in simple words."
+    ),
+    (
+        "human",
+        "Explain {topic} with a simple example."
+    )
+])
+
+
+formatted_prompt = prompt.invoke({
+    "topic": "FastAPI"
+})
+
+
+print("\nFormatted Prompt:")
+print(formatted_prompt)
+
+3️⃣ FewShotPromptTemplate
+
+
+from langchain_core.prompts import (
+    PromptTemplate,
+    FewShotPromptTemplate
+)
+
+
+# Examples
+examples = [
+    {
+        "input": "Happy",
+        "output": "Positive"
+    },
+    {
+        "input": "Sad",
+        "output": "Negative"
+    },
+    {
+        "input": "Angry",
+        "output": "Negative"
+    }
+]
+
+
+# Format for each example
+example_prompt = PromptTemplate.from_template(
+    "Input: {input}\nOutput: {output}"
+)
+
+
+# Few Shot Prompt
+prompt = FewShotPromptTemplate(
+    examples=examples,
+    example_prompt=example_prompt,
+    prefix="Classify the sentiment of the following input:",
+    suffix="Input: {input}\nOutput:",
+    input_variables=["input"]
+)
+
+
+formatted_prompt = prompt.invoke({
+    "input": "Excited"
+})
+
+
+print("\nFormatted Prompt:")
+print(formatted_prompt)
+
+4️⃣ Few-Shot Chat Prompt
+
+
+from langchain_core.prompts import (
+    ChatPromptTemplate,
+    FewShotChatMessagePromptTemplate
+)
+
+
+# Examples
+examples = [
+    {
+        "input": "What is Python?",
+        "output": "Python is a programming language."
+    },
+    {
+        "input": "What is Django?",
+        "output": "Django is a Python web framework."
+    }
+]
+
+
+# Format each example as Human + AI messages
+example_prompt = ChatPromptTemplate.from_messages([
+    ("human", "{input}"),
+    ("ai", "{output}")
+])
+
+
+# Few-Shot Chat Prompt
+few_shot_prompt = FewShotChatMessagePromptTemplate(
+    examples=examples,
+    example_prompt=example_prompt
+)
+
+
+# Main Chat Prompt
+prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are a helpful Python teacher. "
+        "Answer questions in simple English."
+    ),
+
+    # Few-Shot Examples
+    few_shot_prompt,
+
+    # Current User Question
+    (
+        "human",
+        "{input}"
+    )
+])
+
+
+formatted_prompt = prompt.invoke({
+    "input": "What is FastAPI?"
+})
+
+
+print("\nFormatted Prompt:")
+print(formatted_prompt)
