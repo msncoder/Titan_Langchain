@@ -177,9 +177,4 @@ while True:
     print("\nAI:", response)
 
 
-    # ======================================
-    # Save Conversation
-    # ======================================
-
-    history.append(f"User: {question}")
-    history.append(f"AI: {response}")
+    
